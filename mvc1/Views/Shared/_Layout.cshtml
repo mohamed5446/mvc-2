@@ -1,49 +1,35 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - mvc1</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/mvc1.styles.css" asp-append-version="true" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">mvc1</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+    <nav class="bg-white border-b p-4 shadow-sm">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold text-blue-900 flex items-center">
+                <i class="fa-solid fa-lines-leaning mr-2"></i> LibraryMS
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+            <div class="space-x-4 flex items-center">
+                <a href="/Home/Index" class="px-4 py-2 rounded-lg bg-blue-700 text-white"><i class="fa-solid fa-house mr-1"></i> Home</a>
+                <a href="/Book/Index" class="text-gray-600 hover:text-blue-700"><i class="fa-solid fa-book mr-1"></i> Books</a>
+                <a href="#" class="text-gray-600 hover:text-blue-700"><i class="fa-solid fa-layer-group mr-1"></i> Categories</a>
+                <a href="#" class="text-gray-600 hover:text-blue-700"><i class="fa-solid fa-users mr-1"></i> Authors</a>
+            </div>
+        </div>
+    </nav>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - mvc1 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <main class="flex-grow">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-white border-t p-6 mt-10">
+        <div class="max-w-6xl mx-auto flex justify-between text-gray-400 text-sm">
+            <div><i class="fa-solid fa-lines-leaning mr-1"></i> LibraryMS © 2026</div>
+            <div class="space-x-4">
+                <a href="#">Books</a> <a href="#">Categories</a> <a href="#">Authors</a>
+            </div>
         </div>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

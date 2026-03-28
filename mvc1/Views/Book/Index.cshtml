@@ -1,110 +1,67 @@
-﻿@model List<Lmms.Models.Book>
+﻿@model List<mvc1.View_Models.BookDetailsVM>
 @{
     var list = ViewData["categoriesList"] as List<Lmms.Models.Category>;
     var date = TempData.Peek("date");
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Books List</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-
-
-</head>
-<body class="bg-gray-50 p-6 font-sans text-gray-800">
-
-    <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-
-        <a href="javascript:history.back()" class="inline-flex items-center text-gray-500 hover:text-gray-800 font-medium mb-5 transition">
-            <i class="fa-solid fa-arrow-left mr-2"></i> Back
-        </a>
-
-        <div class="flex items-center text-gray-500 mb-6 font-medium">
-            <i class="fa-regular fa-calendar mr-2"></i>
-            <span>@(date != null ? date : DateTime.Now.ToString("dddd, MMMM dd, yyyy"))</span>
-        </div>
-
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-            <div>
-                <h1 class="text-3xl font-bold text-gray-900 mb-1">Books</h1>
-                <p class="text-gray-500">Manage and audit your books catalog.</p>
-            </div>
-            <a href="/Book/Create" class="bg-brandBlue hover:bg-blue-800 text-white font-semibold py-2.5 px-5 rounded-lg flex items-center shadow-sm transition">
-                <i class="fa-solid fa-plus mr-2"></i> Add Book
-            </a>
-        </div>
-
-        <div class="flex flex-col md:flex-row gap-4 mb-6">
-            <div class="relative w-full md:w-96">
-                <i class="fa-solid fa-search absolute left-4 top-3.5 text-gray-400"></i>
-                <input type="text" placeholder="Search books..." class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brandBlue focus:border-transparent text-sm">
-            </div>
-
-            <div class="relative w-full md:w-48">
-                <select class="w-full appearance-none bg-white border border-gray-200 text-gray-700 py-2.5 pl-4 pr-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-brandBlue text-sm cursor-pointer">
-                    <option value="">All categories</option>
-                    @if (list != null)
-                    {
-                        foreach (var cat in list)
-                        {
-                            <option value="@cat.Id">@cat.Name</option>
-                        }
-                    }
-                </select>
-                <i class="fa-solid fa-chevron-down absolute right-4 top-3.5 text-gray-400 text-sm pointer-events-none"></i>
-            </div>
-            <a href="/Book/Add" class="px-4 py-2 rounded-lg bg-blue-700 text-white"> Add book</a>
-
-        </div>
-
-        <div class="overflow-x-auto border border-gray-100 rounded-xl">
-            <table class="w-full text-left border-collapse min-w-max">
-                <thead>
-                    <tr class="bg-white border-b border-gray-100">
-                        <th class="py-4 px-6 text-xs font-bold text-gray-500 uppercase tracking-wider">id</th>
-                        <th class="py-4 px-6 text-xs font-bold text-gray-500 uppercase tracking-wider">Title</th>
-                        <th class="py-4 px-6 text-xs font-bold text-gray-500 uppercase tracking-wider">Author</th>
-                        <th class="py-4 px-6 text-xs font-bold text-gray-500 uppercase tracking-wider">ISBN</th>
-                        <th class="py-4 px-6 text-xs font-bold text-gray-500 uppercase tracking-wider">Category</th>
-                        <th class="py-4 px-6 text-xs font-bold text-gray-500 uppercase tracking-wider">Category</th>
-                        <th class="py-4 px-6 text-xs font-bold text-gray-500 uppercase tracking-wider">Year</th>
-                        <th class="py-4 px-6 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Actions</th>
-                    </tr>
-                </thead>
-                <tbody class="text-sm divide-y divide-gray-100">
-                    @foreach (var book in Model)
-                    {
-                        <tr class="hover:bg-gray-50/50 transition">
-                            <td class="py-4 px-6 font-semibold text-gray-900">@book.Id</td>
-                            <td class="py-4 px-6 font-semibold text-gray-900">@book.Title</td>
-                            <td class="py-4 px-6 text-gray-600">@book.Author?.Name</td>
-                            <td class="py-4 px-6 text-gray-600">@book.ISBN</td>
-                            <td class="py-4 px-6 text-gray-600">@book.Category?.Name</td>
-                            <td class="py-4 px-6 text-gray-600">@book.PublishYear</td>
-
-                            <td class="py-4 px-6 text-right relative group">
-                                <button class="text-gray-400 hover:text-gray-700 px-2 rounded-full focus:outline-none">
-                                    <i class="fa-solid fa-ellipsis"></i>
-                                </button>
-
-                                <div class="hidden group-hover:block absolute right-8 top-1/2 -translate-y-1/2 w-32 bg-white rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] border border-gray-100 z-10 overflow-hidden text-left">
-                                    <a href="/Book/details/@book.Id" class="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 text-sm font-medium"><i class="fa-regular fa-eye mr-2 text-gray-400"></i> Details</a>
-                                    <a href="/Book/Edit/@book.Id" class="block px-4 py-2.5 text-gray-700 hover:bg-gray-50 text-sm font-medium"><i class="fa-solid fa-pen mr-2 text-gray-400"></i> Edit</a>
-                                    <a href="/Book/Delete/@book.Id" class="block px-4 py-2.5 text-red-600 hover:bg-red-50 text-sm font-medium"><i class="fa-regular fa-trash-can mr-2 text-red-400"></i> Delete</a>
-                                </div>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-
+<div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mt-6">
+    <div class="flex items-center text-gray-500 mb-6 font-medium">
+        <i class="fa-regular fa-calendar mr-2"></i>
+        <span>@(date != null ? date : DateTime.Now.ToString("dddd, MMMM dd, yyyy"))</span>
     </div>
 
-</body>
-</html>
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-1">Books Inventory</h1>
+            <p class="text-gray-500">Manage and audit your books catalog.</p>
+        </div>
+        <a asp-controller="Book" asp-action="Add" class="bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2.5 px-5 rounded-lg flex items-center shadow-sm transition">
+            <i class="fa-solid fa-plus mr-2"></i> Add Book
+        </a>
+    </div>
+
+    <form method="get" asp-action="Index" class="mb-8 flex flex-col sm:flex-row gap-4 items-center bg-gray-50 p-4 rounded-xl border border-gray-100">
+
+        <div class="relative flex-grow w-full">
+            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+            </div>
+            <input type="text" name="text" class="bg-white border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5 shadow-sm" placeholder="Search books by title...">
+        </div>
+
+        <div class="w-full sm:w-auto min-w-[200px]">
+            <select name="catId" class="bg-white border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 shadow-sm" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                @if (list != null)
+                {
+                    foreach (var cat in list)
+                    {
+                        <option value="@cat.Id">@cat.Name</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="hidden">Search</button>
+
+        <a asp-action="Index" class="text-sm text-gray-500 hover:text-red-600 font-medium underline px-2">Reset</a>
+    </form>
+    <div class="overflow-x-auto border border-gray-100 rounded-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var book in Model)
+                {
+                    <partial name="_BookCard" model="book" />
+                }
+            }
+            else
+            {
+                <div class="col-span-full text-center py-10 text-gray-500">
+                    <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-gray-300"></i>
+                    <p>No books found matching your criteria.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

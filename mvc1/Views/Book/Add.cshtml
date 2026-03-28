@@ -1,46 +1,49 @@
-﻿<div class="max-w-2xl mx-auto mt-10 p-8 bg-white rounded-2xl border shadow-sm">
+﻿@model mvc1.View_Models.AddBookVM
+
+<div class="max-w-2xl mx-auto mt-10 p-8 bg-white rounded-2xl border shadow-sm">
     <h2 class="text-2xl font-bold mb-2 text-gray-800">Add New Book</h2>
     <p class="text-gray-500 mb-6 border-b pb-4 text-sm">Fill in the details to add a new book to your library.</p>
 
-    <form action="/Book/Add" method="post" class="space-y-5">
+    <form asp-controller="Book" asp-action="Add" method="post" enctype="multipart/form-data" class="space-y-5">
+
         <div>
-            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Title</label>
-            <input type="text" name="Title" placeholder="Enter book title" class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+            <label asp-for="Title" class="block text-xs font-bold text-gray-400 uppercase mb-1">Title</label>
+            <input asp-for="Title" placeholder="Enter book title" class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+            <span asp-validation-for="Title" class="text-red-500 text-xs mt-1 block"></span>
         </div>
 
         <div>
-            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Author</label>
-            <select name="AuthorId" class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50">
+            <label asp-for="AuthorId" class="block text-xs font-bold text-gray-400 uppercase mb-1">Author</label>
+            <select asp-for="AuthorId" asp-items="@(new SelectList((IEnumerable<Lmms.Models.Author>)ViewData["authorsList"], "AuthorId", "Name"))" class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50">
                 <option value="">Select Author</option>
-                @foreach (var auth in (List<Lmms.Models.Author>)ViewData["authorsList"])
-                {
-                    <option value="@auth.AuthorId">@auth.Name</option>
-                }
             </select>
-        </div>
-        <div>
-            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">ISBN</label>
-            <input type="text" name="ISBN" placeholder="978-..." class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+            <span asp-validation-for="AuthorId" class="text-red-500 text-xs mt-1 block"></span>
         </div>
 
         <div>
-            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Category</label>
-            <select name="CategoryId" class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition appearance-none">
+            <label asp-for="ISBN" class="block text-xs font-bold text-gray-400 uppercase mb-1">ISBN</label>
+            <input asp-for="ISBN" placeholder="978-..." class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+            <span asp-validation-for="ISBN" class="text-red-500 text-xs mt-1 block"></span>
+        </div>
+
+        <div>
+            <label asp-for="CategoryId" class="block text-xs font-bold text-gray-400 uppercase mb-1">Category</label>
+            <select asp-for="CategoryId" asp-items="@(new SelectList((IEnumerable<Lmms.Models.Category>)ViewData["categoriesList"], "Id", "Name"))" class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition appearance-none">
                 <option value="">Select Category</option>
-                @if (ViewData["categoriesList"] != null)
-                {
-                    var categories = ViewData["categoriesList"] as List<Lmms.Models.Category>;
-                    foreach (var cat in categories)
-                    {
-                        <option value="@cat.Id">@cat.Name</option>
-                    }
-                }
             </select>
+            <span asp-validation-for="CategoryId" class="text-red-500 text-xs mt-1 block"></span>
         </div>
 
         <div>
-            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Year</label>
-            <input type="number" name="PublishYear" placeholder="e.g. 2024" class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+            <label asp-for="Year" class="block text-xs font-bold text-gray-400 uppercase mb-1">Year</label>
+            <input asp-for="Year" placeholder="e.g. 2024" class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+            <span asp-validation-for="Year" class="text-red-500 text-xs mt-1 block"></span>
+        </div>
+
+        <div>
+            <label asp-for="Attachment" class="block text-xs font-bold text-gray-400 uppercase mb-1">Book Attachments (Images/PDFs)</label>
+            <input asp-for="Attachment" type="file" multiple class="w-full p-2.5 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+            <span asp-validation-for="Attachment" class="text-red-500 text-xs mt-1 block"></span>
         </div>
 
         <div class="pt-4">

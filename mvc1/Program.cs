@@ -1,4 +1,9 @@
+using Cms.Data;
+using Lmms.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using mvc1.Middlewares;
+using Repository.Repos;
 
 namespace mvc1
 {
@@ -11,6 +16,15 @@ namespace mvc1
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
+            builder.Services.AddDbContext<AppDBContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+               .AddEntityFrameworkStores<AppDBContext>();
+            builder.Services.AddScoped<UserRepository>();
+            builder.Services.AddScoped<BookRepository>();
+            builder.Services.AddScoped<AuthorRepository>();
+            builder.Services.AddScoped<CategoryRepository>();
+            builder.Services.AddScoped<AttachmentsRepository>();
             var app = builder.Build();
 
             //// Configure the HTTP request pipeline.
@@ -28,6 +42,7 @@ namespace mvc1
            app.UseStaticFiles();
 
             app.UseRouting();
+            app.UseAuthorization(); 
 
             //app.UseAuthorization();
 

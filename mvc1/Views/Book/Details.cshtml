@@ -1,20 +1,9 @@
-﻿@model Lmms.Models.Book?
-@{
-    var date = TempData.Peek("date");
-}
+﻿    @model mvc1.View_Models.BookDetailsVM
+    @{
+        var date = TempData.Peek("date");
+    }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Details</title>
-
-
-</head>
-<body class="bg-gray-50 p-6 font-sans text-gray-800">
-
-    <div class="max-w-3xl mx-auto mt-4">
+    <div class="max-w-4xl mx-auto mt-6">
 
         <a href="javascript:history.back()" class="inline-flex items-center text-gray-500 hover:text-gray-800 font-medium mb-6 transition">
             <i class="fa-solid fa-arrow-left mr-2"></i> Back
@@ -27,7 +16,7 @@
 
         <div class="mb-8">
             <h1 class="text-3xl font-bold text-gray-900 mb-2">Book Details</h1>
-            <p class="text-gray-500">Full information for this book.</p>
+            <p class="text-gray-500">Full information and attachments for this book.</p>
         </div>
 
         @if (Model == null)
@@ -36,49 +25,76 @@
                 <i class="fa-solid fa-book-open text-5xl text-gray-300 mb-4"></i>
                 <h2 class="text-2xl font-bold text-gray-700 mb-2">No Product Found</h2>
                 <p class="text-gray-500 mb-6">The book you are looking for does not exist or has been removed.</p>
-                <a href="/Book/Index" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition">Go Back to List</a>
+                <a asp-controller="Book" asp-action="Index" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition">Go Back to List</a>
             </div>
         }
         else
         {
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-10">
-                <div class="flex flex-col gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
 
-                    <div>
-                        <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Title</span>
-                        <span class="text-lg text-gray-900">@Model.Title</span>
+                    <div class="flex flex-col gap-6">
+                        <div>
+                            <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Title</span>
+                            <span class="text-lg text-gray-900 font-semibold">@Model.Title</span>
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Author</span>
+                            <span class="text-lg text-gray-900">@Model.AuthorName</span>
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">ISBN</span>
+                            <span class="text-lg text-gray-900">@Model.ISBN</span>
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Category</span>
+                            <span class="text-lg text-gray-900">@Model.CategoryName</span>
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Publish Year</span>
+                            <span class="text-lg text-gray-900">@Model.PublishYear</span>
+                        </div>
                     </div>
 
                     <div>
-                        <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Author</span>
-                        <span class="text-lg text-gray-900">@Model.Author?.Name</span>
-                    </div>
+                        <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 border-b pb-2">Attachments / Covers</span>
 
-                    <div>
-                        <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">ISBN</span>
-                        <span class="text-lg text-gray-900">@Model.ISBN</span>
-                    </div>
-
-                    <div>
-                        <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Category</span>
-                        <span class="text-lg text-gray-900">@Model.Category?.Name</span>
-                    </div>
-
-                    <div>
-                        <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Year</span>
-                        <span class="text-lg text-gray-900">@Model.PublishYear</span>
-                    </div>
-
-                    <div>
-                        <span class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Date Added</span>
-                        <span class="text-lg text-gray-900">1/10/2025</span>
+                        @if (Model.AttachmentPaths != null && Model.AttachmentPaths.Any())
+                        {
+                            <div class="grid grid-cols-2 gap-4">
+                                @foreach (var imgPath in Model.AttachmentPaths)
+                                {
+                                    <a href="/@imgPath" target="_blank" class="block rounded-lg overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition">
+                                        <img src="/@imgPath" alt="Book Attachment" class="w-full h-32 object-cover" />
+                                    </a>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="bg-gray-50 rounded-lg p-6 text-center border border-dashed border-gray-200">
+                                <i class="fa-regular fa-image text-3xl text-gray-300 mb-2"></i>
+                                <p class="text-sm text-gray-500">No attachments uploaded for this book.</p>
+                            </div>
+                        }
                     </div>
 
                 </div>
+
+                <div class="mt-10 pt-6 border-t border-gray-100 flex gap-4">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg font-medium transition">Edit Book</a>
+                    <a asp-action="Index" class="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-6 rounded-lg font-medium transition">Back to Inventory</a>
+                </div>
             </div>
         }
-
+        @await Component.InvokeAsync("RelatedBooks", new {
+        currentBookId = Model.Id,
+            categoryId = Model.CategoryId,
+            authorId = Model.AuthorId,
+            publishYear = Model.PublishYear
+            })  
     </div>
-
-</body>
-</html>
